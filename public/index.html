@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Housequeue — Pick the next song</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+<!-- THESIS: A shared request desk: find a recording, add it to the end, see who is next.
+OWN-WORLD: Cool white paper, deep blue ink, cobalt actions, track rows with real cover artwork.
+STORY: Join by name, search, select a recording, watch the queue update.
+FIRST VIEWPORT: Compact room header, large search field, results left and queue right; stacked on phones.
+FORM: Listening-room request desk, grounded direction 5, seed 04262b09. User requested immediate functional build; no visual approval rounds.
+FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, and DESIGN.md -->
+<header><a class="brand" href="/" aria-label="Housequeue home"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 18V8h6v16h6V4h6v20h6V14"/></svg>housequeue<span class="brand-dot">.</span></a><div class="header-actions"><span id="identity">Your house. Your soundtrack.</span><button class="quiet" id="share">Invite friends</button></div></header>
+<main>
+<section id="join-panel" class="join-panel"><div><h1>Make yourself heard.</h1><p>Pick a name. Pick a song. We’ll play it here.</p></div><div id="saved-profiles" class="saved-profiles"></div><form id="join-form"><label for="name">Your name</label><div class="input-row"><input id="name" name="name" autocomplete="given-name" maxlength="32" placeholder="What should we call you?" required><button type="submit">Join the room</button></div><fieldset class="avatar-field"><legend>Choose your avatar</legend><div id="join-avatars" class="avatar-options"></div></fieldset></form></section>
+<div id="room" hidden>
+<section class="intro"><div><h1>What should we play?</h1><p>Find your song. Add it to the queue or choose what plays next.</p></div><div class="connection" id="connection">Connecting to the room…</div></section>
+<section class="people-panel" aria-labelledby="people-heading"><div class="queue-heading"><h2 id="people-heading">In the room</h2><span id="online-count"></span></div><div id="people-list"></div><details><summary>Your profile</summary><button id="switch-profile" class="secondary" type="button">Switch profile</button><div id="profile-avatars" class="avatar-options"></div></details></section>
+<section class="shortcuts-panel" aria-labelledby="shortcuts-heading"><div class="queue-heading"><h2 id="shortcuts-heading">My shortcuts</h2></div><p id="shortcuts-caption">Your favorites, saved just for your profile.</p><div id="shortcuts-list"></div><details id="shortcut-editor"><summary>Add a shortcut</summary><form id="shortcut-form"><label for="shortcut-value">Apple Music link or saved search</label><input id="shortcut-value" maxlength="1000" required placeholder="Paste a radio link, or type a search"><label for="shortcut-title">Name</label><input id="shortcut-title" maxlength="80" required placeholder="e.g. Smooth Jazz"><div class="input-row"><button type="submit">Save shortcut</button><button type="button" class="quiet" id="cancel-shortcut">Cancel</button></div></form><p>Links open Music on the house Mac. Stations may need a tap on Play in Music. Saved searches bring back your results here.</p></details></section>
+<div class="workspace">
+<section aria-labelledby="search-heading" class="search-panel"><h2 id="search-heading" class="sr-only">Search music</h2><form id="search-form"><label for="query" class="sr-only">Song or artist</label><div class="search-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input type="search" id="query" placeholder="Search a song or artist" minlength="2" maxlength="120" required autocomplete="off"><button type="submit" id="search-button">Search</button></div></form>
+<div class="search-meta"><span id="search-caption">Apple music search</span><span id="storefront"></span></div>
+<p id="swipe-hint" class="swipe-hint" hidden>Swipe left to play next · Add puts it at the end</p>
+<div id="results"><div class="empty-search"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="30"/><circle cx="40" cy="40" r="18"/><circle cx="40" cy="40" r="4"/><path d="M40 10v12M40 58v12"/></svg><h3>Everyone has that one song.</h3><p>Start with a title, an artist, or both.</p></div></div>
+<p class="catalog-note">Results from Apple’s public music catalog. Apple Music availability is confirmed when the Mac starts playback.</p>
+</section>
+<aside class="queue-panel" aria-labelledby="queue-heading"><div class="queue-heading"><h2 id="queue-heading">The queue</h2><span id="queue-count">0 waiting</span></div><section id="now-playing" class="now-playing"><span class="status-label">Ready when you are</span><h3>Nothing playing yet</h3><p>Add a song to get the room started.</p></section>
+<div id="admin-controls" hidden><button id="start" type="button">Start queue</button><button class="secondary" id="pause" type="button">Pause</button><button id="skip" type="button" aria-label="Skip the current song">Skip <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 10 7-10 7Z"/><path d="M19 5v14"/></svg></button></div>
+<p id="player-notice" class="notice" hidden></p><ol id="queue-list"></ol><p class="queue-empty" id="queue-empty">First song is yours.<br>Search for something you love.</p><p class="queue-note">Audio plays on the house Mac. Your phone stays quiet.</p></aside>
+</div></div>
+</main>
+<section id="lyrics-panel" class="lyrics-panel" aria-labelledby="lyrics-title" hidden>
+<div class="lyrics-heading"><div><h2 id="lyrics-title">Lyrics</h2><p id="lyrics-artist"></p></div><button id="close-lyrics" class="secondary" aria-label="Close lyrics" type="button">Close</button></div>
+<div id="lyrics-content" role="status" aria-live="polite"></div><a id="genius-link" target="_blank" rel="noreferrer">Find on Genius ↗</a>
+</section>
+<div id="mobile-player" class="listening-bar" hidden>
+<button id="open-lyrics" class="listening-track" type="button" aria-controls="lyrics-panel" aria-expanded="false"><span id="listening-cover" class="listening-cover" aria-hidden="true"></span><span class="listening-copy"><span id="listening-status">Now playing</span><strong id="mobile-track">House Music</strong><span id="listening-artist"></span></span><span class="lyrics-cue">Lyrics ↗</span></button>
+<div class="listening-timing"><span id="listening-elapsed">0:00</span><progress id="listening-progress" max="1" value="0" aria-label="Song progress"></progress><span id="listening-duration">0:00</span></div>
+<button id="mobile-skip" type="button" aria-label="Skip the current song">Skip <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 10 7-10 7Z"/><path d="M19 5v14"/></svg></button>
+</div>
+<div id="feedback" role="status" aria-live="polite" hidden></div>
+<dialog id="invite"><button id="close-invite" class="quiet close" aria-label="Close invitation">Close</button><h2>Pass the music around.</h2><p>Join the same Wi-Fi, then scan to request a song.</p><img src="/qr.svg" alt="QR code to join the Housequeue room" width="220" height="220"><a id="join-link"></a><button id="copy-link">Copy room link</button></dialog>
+<script src="/app.js" defer></script>
+</body></html>
